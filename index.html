@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Grand Residency Hotel</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', sans-serif; color: #222; scroll-behavior: smooth; }
+
+  /* NAVBAR */
+  nav {
+    background: #1a1a2e;
+    padding: 16px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    box-shadow: 0 2px 20px rgba(0,0,0,.4);
+  }
+  .logo { color: #c9a84c; font-size: 22px; font-weight: 700; letter-spacing: 1px; }
+  .nav-links a {
+    color: #fff;
+    text-decoration: none;
+    margin-left: 28px;
+    font-size: 14px;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: #c9a84c; }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    color: white;
+    text-align: center;
+    padding: 120px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(201,168,76,.08) 0%, transparent 60%);
+  }
+  .hero h1 { font-size: 52px; font-weight: 700; margin-bottom: 16px; position: relative; }
+  .hero h1 span { color: #c9a84c; }
+  .hero p { font-size: 18px; color: #b0c4de; margin-bottom: 40px; position: relative; }
+  .hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; position: relative; }
+  .btn-gold {
+    background: #c9a84c;
+    color: #1a1a2e;
+    padding: 14px 36px;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all .2s;
+    display: inline-block;
+  }
+  .btn-gold:hover { background: #e0bc6a; transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent;
+    color: #fff;
+    padding: 14px 36px;
+    border: 2px solid #c9a84c;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all .2s;
+    display: inline-block;
+  }
+  .btn-outline:hover { background: #c9a84c; color: #1a1a2e; transform: translateY(-2px); }
+
+  /* STATS */
+  .stats {
+    background: #c9a84c;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    text-align: center;
+    padding: 28px;
+  }
+  .stat h3 { font-size: 30px; font-weight: 700; color: #1a1a2e; }
+  .stat p { font-size: 13px; color: #5a4a1a; margin-top: 2px; }
+
+  /* SECTIONS */
+  section { padding: 80px 40px; }
+  .section-title { text-align: center; margin-bottom: 52px; }
+  .section-title h2 { font-size: 34px; font-weight: 700; color: #1a1a2e; margin-bottom: 8px; }
+  .section-title p { color: #666; font-size: 15px; }
+  .section-title .underline { width: 60px; height: 3px; background: #c9a84c; margin: 12px auto 0; border-radius: 2px; }
+
+  /* ROOMS */
+  .rooms-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 28px; }
+  .room-card {
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 24px rgba(0,0,0,.1);
+    transition: transform .25s, box-shadow .25s;
+    background: #fff;
+  }
+  .room-card:hover { transform: translateY(-8px); box-shadow: 0 12px 40px rgba(0,0,0,.15); }
+  .room-img { height: 210px; display: flex; align-items: center; justify-content: center; font-size: 72px; }
+  .r1 { background: linear-gradient(135deg, #667eea, #764ba2); }
+  .r2 { background: linear-gradient(135deg, #f093fb, #f5576c); }
+  .r3 { background: linear-gradient(135deg, #4facfe, #00f2fe); }
+  .room-info { padding: 22px; }
+  .room-info h3 { font-size: 19px; font-weight: 600; margin-bottom: 8px; }
+  .room-info p { font-size: 13px; color: #666; margin-bottom: 14px; line-height: 1.7; }
+  .room-features { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .room-feature { font-size: 11px; padding: 3px 8px; background: #f0e6cc; color: #854F0B; border-radius: 20px; }
+  .room-footer { display: flex; justify-content: space-between; align-items: center; }
+  .price { font-size: 22px; font-weight: 700; color: #c9a84c; }
+  .price span { font-size: 12px; color: #999; font-weight: 400; }
+  .btn-sm {
+    background: #1a1a2e;
+    color: #fff;
+    padding: 9px 20px;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background .2s;
+  }
+  .btn-sm:hover { background: #c9a84c; }
+
+  /* AMENITIES */
+  .amenities { background: #f8f8f8; }
+  .amenities-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px; }
+  .amenity {
+    text-align: center;
+    background: #fff;
+    border-radius: 12px;
+    padding: 30px 16px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.07);
+    transition: transform .2s;
+  }
+  .amenity:hover { transform: translateY(-4px); }
+  .amenity .icon { font-size: 40px; margin-bottom: 12px; }
+  .amenity h4 { font-size: 13px; font-weight: 600; color: #1a1a2e; }
+
+  /* BOOKING */
+  .booking { background: #1a1a2e; color: white; }
+  .booking .section-title h2 { color: white; }
+  .booking .section-title p { color: #b0c4de; }
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    max-width: 920px;
+    margin: 0 auto;
+  }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-group label { font-size: 12px; color: #b0c4de; text-transform: uppercase; letter-spacing: .04em; }
+  .form-group input,
+  .form-group select {
+    padding: 12px 14px;
+    border-radius: 6px;
+    border: 1px solid #2a2a4e;
+    background: #16213e;
+    color: white;
+    font-size: 14px;
+    transition: border-color .2s;
+  }
+  .form-group input:focus,
+  .form-group select:focus { outline: none; border-color: #c9a84c; }
+  .form-group select option { background: #1a1a2e; }
+  .form-submit { text-align: center; margin-top: 28px; }
+
+  /* GALLERY */
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+  }
+  .gallery-item {
+    height: 180px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 56px;
+    cursor: pointer;
+    transition: transform .2s;
+  }
+  .gallery-item:hover { transform: scale(1.04); }
+  .g1 { background: linear-gradient(135deg, #1a1a2e, #0f3460); }
+  .g2 { background: linear-gradient(135deg, #c9a84c, #e0bc6a); }
+  .g3 { background: linear-gradient(135deg, #667eea, #764ba2); }
+  .g4 { background: linear-gradient(135deg, #f093fb, #f5576c); }
+  .g5 { background: linear-gradient(135deg, #4facfe, #00f2fe); }
+  .g6 { background: linear-gradient(135deg, #43e97b, #38f9d7); }
+
+  /* TESTIMONIALS */
+  .testimonials { background: #f8f8f8; }
+  .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 24px; }
+  .testimonial {
+    background: #fff;
+    border-radius: 12px;
+    padding: 26px;
+    box-shadow: 0 2px 16px rgba(0,0,0,.08);
+    border-left: 4px solid #c9a84c;
+  }
+  .stars { color: #c9a84c; font-size: 16px; margin-bottom: 12px; }
+  .testimonial p { font-size: 14px; color: #555; line-height: 1.8; margin-bottom: 16px; }
+  .guest { display: flex; align-items: center; gap: 12px; }
+  .avatar { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; background: #f0e6cc; }
+  .guest-info h4 { font-size: 13px; font-weight: 600; }
+  .guest-info p { font-size: 12px; color: #999; }
+
+  /* OFFERS */
+  .offers-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+  .offer-card {
+    border-radius: 12px;
+    padding: 28px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+  }
+  .offer-card::before {
+    content: '';
+    position: absolute;
+    top: -30%;
+    right: -10%;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.08);
+  }
+  .o1 { background: linear-gradient(135deg, #1a1a2e, #0f3460); }
+  .o2 { background: linear-gradient(135deg, #854F0B, #c9a84c); }
+  .o3 { background: linear-gradient(135deg, #534AB7, #667eea); }
+  .offer-card .badge {
+    font-size: 11px;
+    padding: 4px 10px;
+    background: rgba(255,255,255,.2);
+    border-radius: 20px;
+    display: inline-block;
+    margin-bottom: 12px;
+  }
+  .offer-card h3 { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+  .offer-card p { font-size: 13px; opacity: .85; line-height: 1.6; margin-bottom: 16px; }
+  .offer-card .discount { font-size: 28px; font-weight: 700; color: #c9a84c; }
+  .o2 .discount { color: #fff; }
+
+  /* CONTACT */
+  .contact { background: #f8f8f8; }
+  .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; max-width: 860px; margin: 0 auto; }
+  .contact-item {
+    text-align: center;
+    background: #fff;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.07);
+    transition: transform .2s;
+  }
+  .contact-item:hover { transform: translateY(-4px); }
+  .contact-item .icon { font-size: 36px; margin-bottom: 14px; }
+  .contact-item h4 { font-size: 14px; font-weight: 600; color: #1a1a2e; margin-bottom: 8px; }
+  .contact-item p { font-size: 13px; color: #666; line-height: 1.7; }
+
+  /* MAP PLACEHOLDER */
+  .map-placeholder {
+    background: linear-gradient(135deg, #1a1a2e, #0f3460);
+    height: 200px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #c9a84c;
+    font-size: 18px;
+    font-weight: 600;
+    margin-top: 40px;
+    max-width: 860px;
+    margin: 40px auto 0;
+  }
+
+  /* FOOTER */
+  footer {
+    background: #0f0f1a;
+    color: #888;
+    padding: 40px;
+  }
+  .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px; margin-bottom: 32px; }
+  .footer-col h4 { color: #c9a84c; font-size: 14px; font-weight: 600; margin-bottom: 14px; text-transform: uppercase; letter-spacing: .05em; }
+  .footer-col p, .footer-col a { font-size: 13px; color: #888; line-height: 2; text-decoration: none; display: block; }
+  .footer-col a:hover { color: #c9a84c; }
+  .footer-bottom { border-top: 1px solid #222; padding-top: 20px; text-align: center; font-size: 13px; }
+  .footer-bottom span { color: #c9a84c; }
+
+  /* NOTIFICATION */
+  .notification {
+    position: fixed;
+    top: 80px;
+    right: 20px;
+    background: #1D9E75;
+    color: white;
+    padding: 14px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    display: none;
+    z-index: 9999;
+    box-shadow: 0 4px 20px rgba(0,0,0,.3);
+  }
+
+  @media(max-width: 768px) {
+    .hero h1 { font-size: 30px; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    nav { padding: 14px 20px; }
+    .nav-links { display: none; }
+    section { padding: 60px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NOTIFICATION -->
+<div class="notification" id="notif">✅ Booking confirmed! We'll contact you shortly.</div>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="logo">🏨 Grand Residency</div>
+  <div class="nav-links">
+    <a href="#rooms">Rooms</a>
+    <a href="#amenities">Amenities</a>
+    <a href="#offers">Offers</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#booking">Book Now</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>Welcome to <span>The Grand Residency</span></h1>
+  <p>Experience luxury, comfort and world-class hospitality in the heart of Thanjavur</p>
+  <div class="hero-btns">
+    <a href="#booking" class="btn-gold">Book Your Stay</a>
+    <a href="#rooms" class="btn-outline">Explore Rooms</a>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat"><h3>250+</h3><p>Luxury Rooms</p></div>
+  <div class="stat"><h3>15+</h3><p>Years of Excellence</p></div>
+  <div class="stat"><h3>4.9★</h3><p>Guest Rating</p></div>
+  <div class="stat"><h3>50k+</h3><p>Happy Guests</p></div>
+</div>
+
+<!-- ROOMS -->
+<section id="rooms">
+  <div class="section-title">
+    <h2>Our Rooms & Suites</h2>
+    <p>Choose from our carefully designed rooms for every occasion</p>
+    <div class="underline"></div>
+  </div>
+  <div class="rooms-grid">
+    <div class="room-card">
+      <div class="room-img r1">🛏️</div>
+      <div class="room-info">
+        <h3>Deluxe Room</h3>
+        <p>Spacious room with city view, king-size bed, and premium amenities.</p>
+        <div class="room-features">
+          <span class="room-feature">King Bed</span>
+          <span class="room-feature">City View</span>
+          <span class="room-feature">Free WiFi</span>
+          <span class="room-feature">AC</span>
+        </div>
+        <div class="room-footer">
+          <div class="price">₹3,999 <span>/ night</span></div>
+          <button class="btn-sm" onclick="scrollToBooking('Deluxe Room')">Book Now</button>
+        </div>
+      </div>
+    </div>
+    <div class="room-card">
+      <div class="room-img r2">🌹</div>
+      <div class="room-info">
+        <h3>Premium Suite</h3>
+        <p>Luxurious suite with separate living area, jacuzzi and panoramic views.</p>
+        <div class="room-features">
+          <span class="room-feature">Jacuzzi</span>
+          <span class="room-feature">Living Room</span>
+          <span class="room-feature">Mini Bar</span>
+          <span class="room-feature">Butler</span>
+        </div>
+        <div class="room-footer">
+          <div class="price">₹7,999 <span>/ night</span></div>
+          <button class="btn-sm" onclick="scrollToBooking('Premium Suite')">Book Now</button>
+        </div>
+      </div>
+    </div>
+    <div class="room-card">
+      <div class="room-img r3">👑</div>
+      <div class="room-info">
+        <h3>Presidential Suite</h3>
+        <p>The pinnacle of luxury. Private terrace, butler service, breathtaking views.</p>
+        <div class="room-features">
+          <span class="room-feature">Private Terrace</span>
+          <span class="room-feature">Butler 24/7</span>
+          <span class="room-feature">Dining Room</span>
+          <span class="room-feature">Spa</span>
+        </div>
+        <div class="room-footer">
+          <div class="price">₹14,999 <span>/ night</span></div>
+          <button class="btn-sm" onclick="scrollToBooking('Presidential Suite')">Book Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AMENITIES -->
+<section id="amenities" class="amenities">
+  <div class="section-title">
+    <h2>World Class Amenities</h2>
+    <p>Everything you need for a perfect stay</p>
+    <div class="underline"></div>
+  </div>
+  <div class="amenities-grid">
+    <div class="amenity"><div class="icon">🏊</div><h4>Swimming Pool</h4></div>
+    <div class="amenity"><div class="icon">🍽️</div><h4>Fine Dining</h4></div>
+    <div class="amenity"><div class="icon">💆</div><h4>Spa & Wellness</h4></div>
+    <div class="amenity"><div class="icon">🏋️</div><h4>Fitness Center</h4></div>
+    <div class="amenity"><div class="icon">🚗</div><h4>Free Parking</h4></div>
+    <div class="amenity"><div class="icon">📶</div><h4>Free WiFi</h4></div>
+    <div class="amenity"><div class="icon">🍳</div><h4>Breakfast</h4></div>
+    <div class="amenity"><div class="icon">🛎️</div><h4>24/7 Concierge</h4></div>
+    <div class="amenity"><div class="icon">🎰</div><h4>Game Room</h4></div>
+    <div class="amenity"><div class="icon">🎭</div><h4>Event Hall</h4></div>
+    <div class="amenity"><div class="icon">☕</div><h4>Coffee Lounge</h4></div>
+    <div class="amenity"><div class="icon">🚁</div><h4>Helipad</h4></div>
+  </div>
+</section>
+
+<!-- SPECIAL OFFERS -->
+<section id="offers">
+  <div class="section-title">
+    <h2>Special Offers</h2>
+    <p>Exclusive deals just for you</p>
+    <div class="underline"></div>
+  </div>
+  <div class="offers-grid">
+    <div class="offer-card o1">
+      <div class="badge">LIMITED TIME</div>
+      <h3>Early Bird Discount</h3>
+      <p>Book 30 days in advance and get amazing savings on any room type.</p>
+      <div class="discount">20% OFF</div>
+    </div>
+    <div class="offer-card o2">
+      <div class="badge">WEEKEND SPECIAL</div>
+      <h3>Weekend Getaway</h3>
+      <p>Stay 2 nights on weekends and enjoy complimentary breakfast for two.</p>
+      <div class="discount">FREE BREAKFAST</div>
+    </div>
+    <div class="offer-card o3">
+      <div class="badge">HONEYMOON</div>
+      <h3>Honeymoon Package</h3>
+      <p>Special romantic package with flowers, cake, and couple spa treatment.</p>
+      <div class="discount">₹2,000 OFF</div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="section-title">
+    <h2>Photo Gallery</h2>
+    <p>A glimpse of our beautiful property</p>
+    <div class="underline"></div>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item g1">🏨</div>
+    <div class="gallery-item g2">🌅</div>
+    <div class="gallery-item g3">🛏️</div>
+    <div class="gallery-item g4">🍽️</div>
+    <div class="gallery-item g5">🏊</div>
+    <div class="gallery-item g6">💆</div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking" class="booking">
+  <div class="section-title">
+    <h2>Book Your Stay</h2>
+    <p>Reserve your room in just a few clicks</p>
+    <div class="underline"></div>
+  </div>
+  <div class="form-grid">
+    <div class="form-group">
+      <label>Full Name</label>
+      <input type="text" id="name" placeholder="Your full name">
+    </div>
+    <div class="form-group">
+      <label>Email Address</label>
+      <input type="email" id="email" placeholder="your@email.com">
+    </div>
+    <div class="form-group">
+      <label>Phone Number</label>
+      <input type="tel" id="phone" placeholder="+91 00000 00000">
+    </div>
+    <div class="form-group">
+      <label>Room Type</label>
+      <select id="room">
+        <option>Deluxe Room — ₹3,999/night</option>
+        <option>Premium Suite — ₹7,999/night</option>
+        <option>Presidential Suite — ₹14,999/night</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Check-In Date</label>
+      <input type="date" id="checkin">
+    </div>
+    <div class="form-group">
+      <label>Check-Out Date</label>
+      <input type="date" id="checkout">
+    </div>
+    <div class="form-group">
+      <label>Number of Guests</label>
+      <select id="guests">
+        <option>1 Guest</option>
+        <option>2 Guests</option>
+        <option>3 Guests</option>
+        <option>4 Guests</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Special Requests</label>
+      <input type="text" id="requests" placeholder="Any special requests?">
+    </div>
+  </div>
+  <div class="form-submit">
+    <button class="btn-gold" style="font-size:16px;padding:16px 52px;" onclick="confirmBooking()">
+      Confirm Booking
+    </button>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="section-title">
+    <h2>What Our Guests Say</h2>
+    <p>Real experiences from our valued guests</p>
+    <div class="underline"></div>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial">
+      <div class="stars">★★★★★</div>
+      <p>"Absolutely stunning hotel. The rooms were immaculate, staff incredibly helpful and breakfast was outstanding. Will definitely return!"</p>
+      <div class="guest">
+        <div class="avatar">👩</div>
+        <div class="guest-info"><h4>Priya Sharma</h4><p>Mumbai</p></div>
+      </div>
+    </div>
+    <div class="testimonial">
+      <div class="stars">★★★★★</div>
+      <p>"The Presidential Suite exceeded all expectations. Butler service was impeccable and the city view from the terrace is breathtaking."</p>
+      <div class="guest">
+        <div class="avatar">👨</div>
+        <div class="guest-info"><h4>Rajesh Kumar</h4><p>Bangalore</p></div>
+      </div>
+    </div>
+    <div class="testimonial">
+      <div class="stars">★★★★★</div>
+      <p>"Best hotel experience in years. The spa was world-class and the fine dining restaurant served the most amazing food. Highly recommended!"</p>
+      <div class="guest">
+        <div class="avatar">👩</div>
+        <div class="guest-info"><h4>Anitha Rajan</h4><p>Chennai</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <div class="section-title">
+    <h2>Contact Us</h2>
+    <p>We're here to help 24/7</p>
+    <div class="underline"></div>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-item">
+      <div class="icon">📍</div>
+      <h4>Address</h4>
+      <p>123 Grand Avenue<br>Thanjavur, Tamil Nadu<br>613001</p>
+    </div>
+    <div class="contact-item">
+      <div class="icon">📞</div>
+      <h4>Phone</h4>
+      <p>+91 98765 43210<br>+91 86103 35742</p>
+    </div>
+    <div class="contact-item">
+      <div class="icon">✉️</div>
+      <h4>Email</h4>
+      <p>info@grandresidency.com<br>bookings@grandresidency.com</p>
+    </div>
+    <div class="contact-item">
+      <div class="icon">🕐</div>
+      <h4>Check-in / Out</h4>
+      <p>Check-in: 2:00 PM<br>Check-out: 11:00 AM<br>Early check-in available</p>
+    </div>
+  </div>
+  <div class="map-placeholder">
+    📍 Grand Residency — Thanjavur, Tamil Nadu
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4>🏨 Grand Residency</h4>
+      <p>Luxury hotel experience in the heart of Thanjavur. World class amenities and hospitality.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a href="#rooms">Rooms & Suites</a>
+      <a href="#amenities">Amenities</a>
+      <a href="#offers">Special Offers</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#booking">Book Now</a>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <a href="#">Airport Transfer</a>
+      <a href="#">Event Planning</a>
+      <a href="#">Spa & Wellness</a>
+      <a href="#">Fine Dining</a>
+      <a href="#">Concierge</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <p>📍 Thanjavur, Tamil Nadu</p>
+      <p>📞 +91 98765 43210</p>
+      <p>✉️ info@grandresidency.com</p>
+      <p>🕐 24/7 Available</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 <span>The Grand Residency Hotel</span>. All rights reserved. | Designed & Deployed on AWS by <span>Bharathy K</span></p>
+  </div>
+</footer>
+
+<script>
+  function scrollToBooking(roomType) {
+    document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+    setTimeout(() => {
+      const select = document.getElementById('room');
+      for (let i = 0; i < select.options.length; i++) {
+        if (select.options[i].text.includes(roomType)) {
+          select.selectedIndex = i;
+          break;
+        }
+      }
+    }, 800);
+  }
+
+  function confirmBooking() {
+    const name = document.getElementById('name').value;
+    const email = document.getElementById('email').value;
+    const phone = document.getElementById('phone').value;
+    const checkin = document.getElementById('checkin').value;
+    const checkout = document.getElementById('checkout').value;
+
+    if (!name || !email || !phone || !checkin || !checkout) {
+      alert('Please fill in all required fields!');
+      return;
+    }
+
+    const notif = document.getElementById('notif');
+    notif.style.display = 'block';
+    setTimeout(() => { notif.style.display = 'none'; }, 4000);
+
+    document.getElementById('name').value = '';
+    document.getElementById('email').value = '';
+    document.getElementById('phone').value = '';
+    document.getElementById('checkin').value = '';
+    document.getElementById('checkout').value = '';
+    document.getElementById('requests').value = '';
+  }
+
+  // Set min date for check-in to today
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('checkin').min = today;
+  document.getElementById('checkout').min = today;
+
+  document.getElementById('checkin').addEventListener('change', function() {
+    document.getElementById('checkout').min = this.value;
+  });
+</script>
+
+</body>
+</html>
